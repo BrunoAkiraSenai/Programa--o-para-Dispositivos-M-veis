@@ -20,7 +20,7 @@ export default function AppNavigation() {
   const checkIfAlreadyOnboarded = async () => {
     let onboarded = await getItem("onboarded");
 
-    if (onboarded == 1) {
+    if (onboarded === "1") {
       setShowOnboarding(false);
     } else {
       setShowOnboarding(true);
@@ -49,7 +49,7 @@ export default function AppNavigation() {
     );
   } else {
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home         7">
+      <Stack.Navigator initialRouteName="Home   '   '">
         <Stack.Screen
           name="Onboarding"
           component={onBoardingScreen}

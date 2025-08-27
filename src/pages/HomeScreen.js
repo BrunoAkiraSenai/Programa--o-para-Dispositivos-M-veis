@@ -11,13 +11,15 @@ import LottieView from "lottie-react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { removeItem } from "../components/AsyncStorage";
 
 const { width, height } = Dimensions.get("window");
 
 export default function HomeScreen() {
   const navigation = useNavigation();
 
-  const handleReset = () => {
+  const handleReset = async () => {
+    await removeItem("onboarded");
     navigation.push("Onboarding");
   };
 

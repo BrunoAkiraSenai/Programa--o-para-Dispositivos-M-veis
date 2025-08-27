@@ -7,6 +7,8 @@ import {
   Dimensions,
 } from "react-native";
 
+import { setItem } from "../components/AsyncStorage";
+
 import { useNavigation } from "@react-navigation/native";
 import Onboarding from "react-native-onboarding-swiper";
 import LottieView from "lottie-react-native";
@@ -16,6 +18,7 @@ export default function onBoardingScreen() {
   const navigation = useNavigation();
 
   const handleDone = () => {
+    setItem("onboarded", "1");
     navigation.navigate("Home");
   };
 
@@ -85,7 +88,7 @@ const styles = StyleSheet.create({
   },
   doneButton: {
     padding: 20,
-    backgroundColor: "fff",
+    backgroundColor: "#fff",
     borderTopLeftRadius: "100%",
     borderBottomLeftRadius: "100%",
   },
